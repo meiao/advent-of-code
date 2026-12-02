@@ -93,30 +93,17 @@ if [ ! -f "$day_test_file" ]; then
 use super::*;
 
 #[test]
-fn test_${year}_${day}_part_1_small() {
-    let result = part1(INPUT_SMALL.split("\n").collect());
-    assert_eq!(result, 1);
-}
-
-#[test]
-fn test_${year}_${day}_part_1_big() {
+fn test_${year}_${day}_part_1() {
     let result = part1(INPUT.split("\n").collect());
     assert_eq!(result, 1);
 }
 
 #[test]
-fn test_${year}_${day}_part_2_small() {
-    let result = part2(INPUT_SMALL.split("\n").collect());
-    assert_eq!(result, 1);
-}
-
-#[test]
-fn test_${year}_${day}_part_2_big() {
+fn test_${year}_${day}_part_2() {
     let result = part2(INPUT.split("\n").collect());
     assert_eq!(result, 1);
 }
 
-const INPUT_SMALL: &str = r#""#;
 
 const INPUT: &str = r#""#;
 EOL
