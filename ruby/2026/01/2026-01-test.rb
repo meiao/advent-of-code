@@ -7,13 +7,13 @@ class Test2026_01 < Minitest::Test
     file_name = File.join(File.dirname(__FILE__), './input')
     input = File.readlines(file_name).map(&:strip)
     solver = Solver.new
-    assert_equal(186276, solver.solve(input))
+    assert_equal(186_276, solver.solve(input))
   end
 
   def test_part2
-   file_name = File.join(File.dirname(__FILE__), './input')
-   input = File.readlines(file_name).map(&:strip)
-   solver = Solver.new
-   assert_equal(193050, solver.solve2(input))
+    file_name = File.join(File.dirname(__FILE__), './input')
+    input = File.readlines(file_name).map(&:strip)
+    solver = Solver.new
+    assert_equal(193_050, solver.solve2(input))
   end
 end
