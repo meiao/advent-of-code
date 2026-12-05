@@ -10,26 +10,22 @@ class Solver
   end
 
   def min(str)
-    letters = %w[r o y g b v]
-    stack = ['']
-    i = 0
-    while i < str.length
-      if str[i] == '?'
-        stack = stack.flat_map { |seq| letters.map { |l| seq + l } }
-      else
-        stack.map! { |seq| seq + str[i] }
-      end
-      return i + 1 if stack.any? { |seq| match?(seq, str) }
-
-      i += 1
+    chars = str.chars
+    (str.length - 1).times do |i|
+      return i + 1 if match?(chars.each_slice(i + 1).map(&:join))
     end
     str.length
   end
 
-  def match?(seq, str)
-    str.chars.each_with_index do |c, i|
-      next if c == '?'
-      return false if c != seq[i % seq.length]
+  def match?(arr)
+    seq = arr.shift
+    arr.each do |str|
+      str.chars.each_with_index do |c, i|
+        next if c == '?' || seq[i] == c
+        return false unless seq[i] == '?'
+
+        seq[i] = c
+      end
     end
     true
   end
