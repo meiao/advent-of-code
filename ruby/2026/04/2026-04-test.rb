@@ -11,9 +11,9 @@ class Test2026_04 < Minitest::Test
   end
 
   def test_part2
-   file_name = File.join(File.dirname(__FILE__), './input2')
-   input = File.readlines(file_name).map(&:strip)
-   solver = Solver.new
-   assert_equal(16, solver.solve2(input))
+    file_name = File.join(File.dirname(__FILE__), './input2')
+    input = File.readlines(file_name).map(&:strip)
+    solver = Solver.new
+    assert_equal(16, solver.solve2(input))
   end
 end
