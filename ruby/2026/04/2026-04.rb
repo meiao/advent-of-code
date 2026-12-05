@@ -34,5 +34,7 @@ class Solver
     true
   end
 
-  def solve2(input); end
+  def solve2(input)
+    min(input.join)
+  end
 end
